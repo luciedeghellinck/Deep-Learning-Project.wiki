@@ -46,15 +46,35 @@ The paper decides to define the performance estimator $\hat{\mathcal{R}}$ as the
 
 $$\hat{\mathcal{R}}(\hat{\tau}) = \mathbb{E}_X \Big[ (\tilde{\tau}(X) - \hat{\tau}(X))^2 \Big] = \frac{1}{n} \sum_{i=1}^n \big(\tilde{\tau}(X_i, T_i, Y_i) - \hat{\tau}(X_i) \big)^2$$
 
-## Model
-
 It is now possible to clearly state the aim of the paper: 
-* A dataset ${X_i, Y_i, Y_i}^n$ is available to calculate the CATE $\tau(X)$ per feature vector $X$ for a specific treatment $T$.
+* A dataset $\lbrace X_i, Y_i, Y_i \rbrace^n$ is available to calculate the CATE $\tau(X)$ per feature vector $X$ for a specific treatment $T$.
 * The predictor $\hat{\tau}_{best}$ matching the unobservable ground-truth $\tau$ the best must be selected from a set $\mathcal{M}$. 
 * The metric to be minimised is $R_{true}$ that describes the difference between $\hat{\tau}_{best}$ and $\tau$.
-* It is impossible to obtain $R_{true}$ since $\tau$ is not observable, so a new metric $\hat{\mathcal{R}}$ is defined in such a way that good predictors $\hat{\tau}$ should perform as well on $\hat{\mathcal{R}}$ as on $R_{true}$. 
+* It is impossible to obtain $R_{true}$ since $\tau$ is not observable, so a new metric $\hat{\mathcal{R}}$ is defined in such a way that good predictors $\hat{\tau}$ should perform as well on $\hat{\mathcal{R}}$ as on $\mathcal{R}_{true}$. 
 * In $\hat{\mathcal{R}}$, the predictors $\hat{\tau}$ must be compared to a plug-in $\tilde{\tau}$. This $\tilde{\tau}$ must be found in a way that maintains the ranking of predictors $\hat{\tau}$.
 
+## Methods
+
+Different plug-in $\tilde{\tau}$ are already available from previous research such as IPW validation, plug-in validation and $\tau$-risk. This paper implements a new method called Counterfactual Cross-Validation that aims to improve on the previous methods.
+
+### IPW Validation 
+
+### Plug-in Validation 
+
+### $\tau$-risk
+
+### Counterfactual Cross-Validation (CFCV)
+
+
+## Evaluation metrics
+
+Now that four plug-in $\tilde{\tau}$ have been described, there needs to be a way to compare the different methods to observe which one chooses the CATE predictor $\hat{\tau} \in \mathcal{M}$ that fits the ground-truth $\tau$ the best. The metrics used are rank correlation, regret and normalised root mean square. 
+
+### Rank correlation
+
+### Regret
+
+### Normalised root mean square (NRMSE)
 
 # Model
 ## Dataset
