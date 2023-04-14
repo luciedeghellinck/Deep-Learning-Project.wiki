@@ -24,6 +24,8 @@ Many studies have tried to find predictors $\hat{\tau}$ that approach the ground
 
 $$\mathcal{R}_{true}(\hat{\tau}) = \mathbb{E}_X \Big[ (\tau(X) - \hat{\tau}(X))^2 \Big]$$
 
+In this paper, a set $\matchal{M}$ of CATE predictors $\hat{\tau}$ is analysed in order to find the one that fits the data the best.
+
 ## Performance estimator $\hat{\mathcal{R}}$
 
 The same problem arises to evaluate $\mathcal{R}_{true}$ in the sense that $\tau$ is still not observable for $X$. The paper here introduces its main idea: the value of $\mathcal{R}_{true}(\hat{\tau})$ doesn't matter! What matters is important is how well different predictors $\hat{\tau}$ compare with one another. Instead, it proposes a performance estimator $\hat{\mathcal{R}}(\hat{\tau})$ that maintains the relative performance between the predictors $\hat{\tau}$. 
