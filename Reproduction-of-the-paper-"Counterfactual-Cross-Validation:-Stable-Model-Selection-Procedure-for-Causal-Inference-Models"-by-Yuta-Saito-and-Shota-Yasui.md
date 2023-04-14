@@ -24,7 +24,7 @@ Many studies have tried to find predictors $\hat{\tau}$ that approach the ground
 
 $$\mathcal{R}_{true}(\hat{\tau}) = \mathbb{E}_X \Big[ (\tau(X) - \hat{\tau}(X))^2 \Big]$$
 
-In this paper, a set $\matchal{M}$ of CATE predictors $\hat{\tau}$ is analysed in order to find the one that fits the data the best.
+In this paper, a set $\mathcal{M}$ of CATE predictors $\hat{\tau}$ is analysed in order to find the one that fits the data the best.
 
 ## Performance estimator $\hat{\mathcal{R}}$
 
