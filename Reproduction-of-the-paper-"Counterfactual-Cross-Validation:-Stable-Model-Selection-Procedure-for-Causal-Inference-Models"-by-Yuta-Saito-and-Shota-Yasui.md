@@ -4,14 +4,6 @@ Causal inference is the process by which it is assumed that one event causes ano
 
 On the surface, this seems like an easy problem to solve until it is realised that the same person can't both receive and not receive the treatment. That means that given a specific person, it is not possible to observe a causal effect directly and obtain a label. As a consequence, labels and predicted outcomes cannot be compared to train prediction models. To solve this, algorithms can be designed to compare the outcomes of a large number of people with different characteristics. 
 
-## Previous work
-
-The inverse probability weighting (IPW) proposes a pseudo-label for the calculation of an evaluation metric
-
-All the existing metrics aim to estimate the true metric of interest directly
-
-This paper focuses on choosing the best model/hyperparameters from potential candidates which means that only the rank order of the performance of the candidate predictors needs to be known.
-
 
 # Theory
 
@@ -53,17 +45,43 @@ It is now possible to clearly state the aim of the paper:
 * It is impossible to obtain $R_{true}$ since $\tau$ is not observable, so a new metric $\hat{\mathcal{R}}$ is defined in such a way that good predictors $\hat{\tau}$ should perform as well on $\hat{\mathcal{R}}$ as on $\mathcal{R}_{true}$. 
 * In $\hat{\mathcal{R}}$, the predictors $\hat{\tau}$ must be compared to a plug-in $\tilde{\tau}$. This $\tilde{\tau}$ must be found in a way that maintains the ranking of predictors $\hat{\tau}$.
 
+## Propensity score
+
+A final term that needs to be defined is the probability that a person with a certain feature vector $X$ is treated. This is called propensity and is defined as: 
+
+$$e(x) = \mathbb{P}(T = 1 | X=x)$$
+
 ## Methods
 
 Different plug-in $\tilde{\tau}$ are already available from previous research such as IPW validation, plug-in validation and $\tau$-risk. This paper implements a new method called Counterfactual Cross-Validation that aims to improve on the previous methods.
 
 ### IPW Validation 
 
+The plug-in IPW $\hat{\tau}$ is defined as the outcome weighted by its probability of happening. 
+
+$$\hat{\tau}_{IPW}(X_i, T_i, Y_i) = \frac{T_i}{e(X_i)} Y_i - \frac{1-T_i}{1 - e(X_i)} Y_i = \begin{cases} \frac{-Y_i}{\mathbb{P} (T = 0 | X = x)} & T_i = 0 \\
+\frac{Y_i}{\mathbb{P}(T = 1 | X = x)} & T_i = 1 \end{cases} $$
+
+This causes the performance estimator to be defined as: 
+
+$$\hat{\mathcal{R}}_{IPW}(\hat{\tau}) = \frac{1}{n} \sum_{i=1}^n \big(\tilde{\tau}_{IPW}(X_i, T_i, Y_i) - \hat{\tau}(X_i) \big)^2$$
+
+
 ### Plug-in Validation 
+
+Counterfactual regression (CFR) is used to estimate $\tilde{\tau}_i^{(1)}$ and $\tilde{\tau}_i^{(0)}$ for the potential outcomes. This causes the performance estimator to be defined as: 
+
+$$\hat{\mathcal{R}}_{Plug-in}(\hat{\tau}) = \frac{1}{n} \sum_{i=1}^n \big((\tilde{\tau}_i^{(1)} - \tilde{\tau}_i^{(0)})- \hat{\tau}(X_i) \big)^2$$
 
 ### $\tau$-risk
 
+If $m$ is described as the observed outcome $\mathbb{E}[Y|X]$ which can be learned through a gradient boosting regressor (GBR), the $\tau$-risk performance estimator is defined as: 
+
+$$\hat{\mathcal{R}}_{Plug-in}(\hat{\tau}) = \frac{1}{n} \sum_{i=1}^n \big((Y_i - m(X_i) - (T_i - e(X_i))\hat{\tau}(X_i) \big)^2$$
+
 ### Counterfactual Cross-Validation (CFCV)
+
+$$\tilde{\tau}(X, T, Y; f_t) = \frac{T - e(X)}{e(X) (1 - e(X))} (Y - f_t(X)) + f_1(X) - f_0(X)$$
 
 
 ## Evaluation metrics
@@ -72,13 +90,40 @@ Now that four plug-in $\tilde{\tau}$ have been described, there needs to be a wa
 
 ### Rank correlation
 
+Once each candidate predictor $\hat{\tau}$ has been ranked according to the performance estimator $\hat{\mathcal{R}}$ and the true performance metric $\mathcal{R}_{true}$, both rankings can be compared. The closer the performance estimator ranking is to the true performance ranking, the better the plug-in $\tilde{\tau}$.
+
 ### Regret
+
+Regret is the difference between the true performance of the selected model and that of the best possible candidate in M
+
+$$Regret = \frac{\mathcal{R}_{true}(\hat{\tau}_{selected}) - \mathcal{R}_{true}(\hat{\tau}_{best})}{\mathcal{R}_{true}(\hat{\tau}_{best})}$$
 
 ### Normalised root mean square (NRMSE)
 
+
 # Model
+
 ## Dataset
-## ...
+
+The dataset used is the Infant Health Development Program (IHDP) which contains a randomised study of the impact of educational and follow-up interventions on the cognitive development of children. It contains $747$ children with feature vectors of $25$ characteristics.
+
+## Set of candidate predictors $\mathcal{M}$
+
+The candidate predictors $\hat{\tau}$ are formed by taking one of the following machine learning algorithms and one of the following meta-learners. This makes a total of 25 $\hat{\tau}$ that can be chosen.
+
+Machine Learning Algorithms: 
+* Decision tree
+* Random forest
+* Gradient boosting tree
+* Ridge regressor
+* Support vector regressor
+
+Meta-learners: 
+* S-Learner
+* X-Learner
+* T-Learner
+* Domain adaptation learner
+* Doubly robust learner
 
 # Reproduced results
 
