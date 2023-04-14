@@ -59,7 +59,7 @@ Different plug-in $\tilde{\tau}$ are already available from previous research su
 
 The plug-in IPW $\hat{\tau}$ is defined as the outcome weighted by its probability of happening. 
 
-$$\hat{\tau}_{IPW}(X_i, T_i, Y_i) = \frac{T_i}{e(X_i)} Y_i - \frac{1-T_i}{1 - e(X_i)} Y_i = \begin{cases} \frac{-Y_i}{\mathbb{P} (T = 0 | X = x)} & T_i = 0 \\
+$$\tilde{\tau}_{IPW}(X_i, T_i, Y_i) = \frac{T_i}{e(X_i)} Y_i - \frac{1-T_i}{1 - e(X_i)} Y_i = \begin{cases} \frac{-Y_i}{\mathbb{P} (T = 0 | X = x)} & T_i = 0 \\
 \frac{Y_i}{\mathbb{P}(T = 1 | X = x)} & T_i = 1 \end{cases} $$
 
 This causes the performance estimator to be defined as: 
