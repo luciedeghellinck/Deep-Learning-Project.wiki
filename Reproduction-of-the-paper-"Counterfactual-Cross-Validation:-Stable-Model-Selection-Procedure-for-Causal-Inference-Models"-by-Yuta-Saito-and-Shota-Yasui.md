@@ -137,92 +137,67 @@ Meta-learners:
 
 # Reproduced results
 
-<style type="text/css">
-.tg  {border-collapse:collapse;border-spacing:0;}
-.tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
-  overflow:hidden;padding:10px 5px;word-break:normal;}
-.tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
-  font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
-.tg .tg-c3ow{border-color:inherit;text-align:center;vertical-align:top}
-.tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}
-</style>
-<table class="tg">
-<thead>
-  <tr>
-    <th class="tg-0pky">　</th>
-    <th class="tg-c3ow">Rank Correlation</th>
-    <th class="tg-c3ow"></th>
-    <th class="tg-c3ow"></th>
-    <th class="tg-c3ow">Regret </th>
-    <th class="tg-c3ow"></th>
-    <th class="tg-c3ow"></th>
-    <th class="tg-c3ow">NRMSE</th>
-    <th class="tg-c3ow"></th>
-    <th class="tg-c3ow"></th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td class="tg-0pky">Methods</td>
-    <td class="tg-c3ow"> Mean</td>
-    <td class="tg-c3ow">$\pm$StdErr</td>
-    <td class="tg-c3ow">Worst-case</td>
-    <td class="tg-c3ow">Mean</td>
-    <td class="tg-c3ow">StdErr</td>
-    <td class="tg-c3ow">Worst-case</td>
-    <td class="tg-c3ow"> Mean</td>
-    <td class="tg-c3ow">StdErr</td>
-    <td class="tg-c3ow">Worst-case</td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">IPW</td>
-    <td class="tg-0pky">0.343</td>
-    <td class="tg-0pky">0.323</td>
-    <td class="tg-0pky">0.962</td>
-    <td class="tg-0pky">1.802</td>
-    <td class="tg-0pky">1.789</td>
-    <td class="tg-0pky">8.666</td>
-    <td class="tg-0pky">204.950</td>
-    <td class="tg-0pky">121.618</td>
-    <td class="tg-0pky">761.733</td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">Tau Risk</td>
-    <td class="tg-0pky">0.320</td>
-    <td class="tg-0pky">0.295</td>
-    <td class="tg-0pky">0.983</td>
-    <td class="tg-0pky">2.779</td>
-    <td class="tg-0pky">2.735</td>
-    <td class="tg-0pky">14.775</td>
-    <td class="tg-0pky">281.990</td>
-    <td class="tg-0pky">135.955</td>
-    <td class="tg-0pky">801.608</td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">Plug-in</td>
-    <td class="tg-0pky">0.366</td>
-    <td class="tg-0pky">0.332</td>
-    <td class="tg-0pky">0.000</td>
-    <td class="tg-0pky">3.057</td>
-    <td class="tg-0pky">2.403</td>
-    <td class="tg-0pky">0.709</td>
-    <td class="tg-0pky">288.512</td>
-    <td class="tg-0pky">105.983</td>
-    <td class="tg-0pky">158.554</td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">CFCV</td>
-    <td class="tg-0pky">0.279</td>
-    <td class="tg-0pky">0.296</td>
-    <td class="tg-0pky">0.994</td>
-    <td class="tg-0pky">3.060</td>
-    <td class="tg-0pky">2.409</td>
-    <td class="tg-0pky">12.571</td>
-    <td class="tg-0pky">288.544</td>
-    <td class="tg-0pky">105.933</td>
-    <td class="tg-0pky">585.986</td>
-  </tr>
-</tbody>
-</table>
+{| class="wikitable" style="text-align:center;"
+|- style="vertical-align:middle;"
+! style="text-align:left;" | 
+! colspan="3" | Rank Correlation
+! colspan="3" | Regret
+! colspan="3" style="background-color:#F7F7F8; color:#374151;" | NRMSE
+|- style="font-weight:bold;"
+| style="vertical-align:middle; font-weight:normal; text-align:left;" | Methods
+| style="background-color:#F7F7F8; color:#374151;" | Mean
+| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | ±StdErr
+| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | Worst-case
+| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | Mean
+| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | ±StdErr
+| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | Worst-case
+| style="background-color:#F7F7F8; color:#374151;" | Mean
+| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | ±StdErr
+| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | Worst-case
+|- style="vertical-align:middle; background-color:#F7F7F8; color:#374151;"
+| style="text-align:left;" | IPW
+| 0.343
+| ±0.323
+| 0.962
+| 1.802
+| ±1.789
+| 8.667
+| 204.951
+| ±121.618
+| 761.733
+|- style="vertical-align:middle; background-color:#F7F7F8; color:#374151;"
+| style="text-align:left;" | Tau Risk
+| 0.320
+| ±0.295
+| 0.983
+| 2.779
+| ±2.735
+| 14.775
+| 281.990
+| ±135.955
+| 801.608
+|- style="vertical-align:middle; background-color:#F7F7F8; color:#374151;"
+| style="text-align:left;" | Plug-in
+| 0.366
+| ±0.332
+| 0.000
+| 3.057
+| ±2.403
+| 0.709
+| 288.512
+| ±105.983
+| 158.554
+|- style="vertical-align:middle; background-color:#F7F7F8; color:#374151;"
+| style="text-align:left;" | CFCV
+| 0.279
+| ±0.296
+| 0.994
+| 3.060
+| ±2.409
+| 12.571
+| 288.544
+| ±105.933
+| 585.986
+|}
 
 # Conclusion
