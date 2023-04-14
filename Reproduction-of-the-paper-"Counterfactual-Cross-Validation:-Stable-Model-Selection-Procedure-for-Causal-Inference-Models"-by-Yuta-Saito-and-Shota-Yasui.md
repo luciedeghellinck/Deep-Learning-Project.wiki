@@ -87,7 +87,9 @@ $$\tilde{\tau}(X, T, Y; f_t) = \frac{T - e(X)}{e(X) (1 - e(X))} (Y - f_t(X)) + f
 
 $$\hat{\mathcal{R}}(\hat{\tau}) = \frac{1}{n} \sum_{i=1}^n \big(\tilde{\tau}(X_i, T_i, Y_i) - \hat{\tau}(X_i) \big)^2$$
 
-The regression function $f_t$ is obtained by a feed-forward neural network. A better understanding can be obtained from the following image:
+The regression function $f_t$ is obtained by a feed-forward neural network. A better understanding can be obtained from the following image. The feature vector $X$ is fed into the first part of the network to transform it into a representation space $\Phi$ that is independent of $T$. Then, the value of the treatment $T$ decides whether the data point is used to train the top or bottom network. The output functions $f_0$ and $f_1$ obtained are the ones used in the above definition of $\tilde{\tau}$.
+![FFN](https://user-images.githubusercontent.com/122616734/232046295-2cb9c8b1-540f-47f6-8182-5d528bc91993.png)
+
 
 ## Evaluation metrics
 
@@ -95,9 +97,7 @@ Now that four plug-in $\tilde{\tau}$ have been described, there needs to be a wa
 
 ### Rank correlation
 
-Once each candidate predictor $\hat{\tau}$ has been ranked according to th
-![FFN](https://user-images.githubusercontent.com/122616734/232045662-bbf9cd58-38ff-4eb2-a2f7-917148709359.png)
-e performance estimator $\hat{\mathcal{R}}$ and the true performance metric $\mathcal{R}_{true}$, both rankings can be compared. The closer the performance estimator ranking is to the true performance ranking, the better the plug-in $\tilde{\tau}$. The higher this value, the best.
+Once each candidate predictor $\hat{\tau}$ has been ranked according to the performance estimator $\hat{\mathcal{R}}$ and the true performance metric $\mathcal{R}_{true}$, both rankings can be compared. The closer the performance estimator ranking is to the true performance ranking, the better the plug-in $\tilde{\tau}$. The higher this value, the best.
 
 ### Regret
 
