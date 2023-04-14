@@ -46,7 +46,7 @@ It is now possible to clearly state the aim of the paper:
 * The metric to be minimised is $R_{true}$ that describes the difference between $\hat{\tau}_{best}$ and $\tau$.
 * It is impossible to obtain $R_{true}$ since $\tau$ is not observable, so a new metric $\hat{\mathcal{R}}$ is defined in such a way that good predictors $\hat{\tau}$ should perform as well on $\hat{\mathcal{R}}$ as on $\mathcal{R}_{true}$. 
 * In $\hat{\mathcal{R}}$, the predictors $\hat{\tau}$ must be compared to a plug-in $\tilde{\tau}$. This $\tilde{\tau}$ must be found in a way that maintains the ranking of predictors $\hat{\tau}$.
-* Different methods are available to find a good $\tilde{\tau}$ (see below for IPW, $\tau$-risk, plug-in and CFCV). These different methods are compared with one another using 3 metrics (see below for Rank Correlation, Regret and NRMSE). These are calculated using a known ground-truth $\tau$ and $\mathcal{R}_{true}$ from a validation set. 
+* Different methods are available to find a good $\tilde{\tau}$ (see below for IPW, $\tau$-risk, plug-in and this paper's CFCV). These different methods are compared with one another using 3 metrics (see below for Rank Correlation, Regret and NRMSE). These are calculated using a known ground-truth $\tau$ and $\mathcal{R}_{true}$ from a validation set. 
 
 ## Propensity score
 
