@@ -36,7 +36,7 @@ $$\mathcal{R}_{true}(\hat{\tau}) \leq \mathcal{R}_{true}(\hat{\tau}') \Rightarro
 
 The paper decides to define the performance estimator $\hat{\mathcal{R}}$ as the resemblance between the predictor $\hat{\tau}$ and a plug-in $\tilde{\tau}$. This is the same definition as the true performance metric $\mathcal{R}_{true}$ apart from the fact the ground-truth $\tau$ is replaced by a plug-in $\tilde{\tau}$. Since it is now possible to evaluate the performance estimator $\hat{\mathcal{R}}$ on real data, the expected value $\mathbb{E}$ can be replaced by the mean.
 
-$$\hat{\mathcal{R}}(\hat{\tau}) = \mathbb{E}_X \Big[ (\tilde{\tau}(X) - \hat{\tau}(X))^2 \Big] = \frac{1}{n} \sum_{i=1}^n \big(\tilde{\tau}(X_i, T_i, Y_i) - \hat{\tau}(X_i) \big)^2$$
+$$\hat{\mathcal{R}}(\hat{\tau}) = \mathbb{E}_X \Big[ (\tilde{\tau}(X) - \hat{\tau}(X))^2 \Big]$$
 
 It is now possible to clearly state the aim of the paper: 
 * A dataset $\lbrace X_i, Y_i, Y_i \rbrace^n$ is available to calculate the CATE $\tau(X)$ per feature vector $X$ for a specific treatment $T$.
@@ -81,8 +81,13 @@ $$\hat{\mathcal{R}}_{Plug-in}(\hat{\tau}) = \frac{1}{n} \sum_{i=1}^n \big((Y_i -
 
 ### Counterfactual Cross-Validation (CFCV)
 
+CFCV defines its plug-in $\tilde{\tau}$ and its performance estimator as: 
+
 $$\tilde{\tau}(X, T, Y; f_t) = \frac{T - e(X)}{e(X) (1 - e(X))} (Y - f_t(X)) + f_1(X) - f_0(X)$$
 
+$$\hat{\mathcal{R}}(\hat{\tau}) = \frac{1}{n} \sum_{i=1}^n \big(\tilde{\tau}(X_i, T_i, Y_i) - \hat{\tau}(X_i) \big)^2$$
+
+The regression function $f_t$ is obtained by a feed-forward neural network. A better understanding can be obtained from the following image:
 
 ## Evaluation metrics
 
@@ -90,16 +95,21 @@ Now that four plug-in $\tilde{\tau}$ have been described, there needs to be a wa
 
 ### Rank correlation
 
-Once each candidate predictor $\hat{\tau}$ has been ranked according to the performance estimator $\hat{\mathcal{R}}$ and the true performance metric $\mathcal{R}_{true}$, both rankings can be compared. The closer the performance estimator ranking is to the true performance ranking, the better the plug-in $\tilde{\tau}$.
+Once each candidate predictor $\hat{\tau}$ has been ranked according to th
+![FFN](https://user-images.githubusercontent.com/122616734/232045662-bbf9cd58-38ff-4eb2-a2f7-917148709359.png)
+e performance estimator $\hat{\mathcal{R}}$ and the true performance metric $\mathcal{R}_{true}$, both rankings can be compared. The closer the performance estimator ranking is to the true performance ranking, the better the plug-in $\tilde{\tau}$. The higher this value, the best.
 
 ### Regret
 
-Regret is the difference between the true performance of the selected model and that of the best possible candidate in M
+Regret is the difference between the true performance $\mathcal{R}_{true}$ of the selected model $\hat{\tau}_{selected}$ and that of the best possible candidate in $\mathcal{M}$ $\hat{\tau}_{best}$. The lower this value, the best.
 
 $$Regret = \frac{\mathcal{R}_{true}(\hat{\tau}_{selected}) - \mathcal{R}_{true}(\hat{\tau}_{best})}{\mathcal{R}_{true}(\hat{\tau}_{best})}$$
 
 ### Normalised root mean square (NRMSE)
 
+NRMSE is used as a measure that facilitates the comparison between methods. The lower 
+
+$$NRMSE = \sqrt{\frac{\frac{1}{n} \sum_{i=1}^n \big(\tau(X_i) - \hat{\tau}(X_i) \big)^2}{\mathbb{V}(\tau(X))}}$$
 
 # Model
 
