@@ -26,15 +26,25 @@ $\tau(x) = \mathbb{E}\big[ Y(1) - Y(0) | X=x \big]$
 
 As explained before, this ground-truth CATE $\tau$ is never directly visible since no two persons in practice. This means the outcomes with and without treatment $Y(1)$ and $Y(0)$ can never be observed for the same feature vector $X$.
 
-## CATE Predictors $\hat{\tau}$
+## CATE Predictors $\hat{\tau}$ and the true performance metric $\mathcal{R}_{true}$
 
 Many studies have tried to find predictors $\hat{\tau}$ that approach the ground-truth CATE $\tau$. This resemblance is given by the true performance metric $\mathcal{R}_{true}$ defined as the MSE between them: 
 
 $\mathcal{R}_{true}(\hat{\tau}) = \mathbb{E}_X \Big[ (\tau(X) - \hat{\tau}(X))^2 \Big]$
 
-The same problem arises in the sense that $\tau$ is still not observable for $X$. The paper here introduces its main idea: the value of $\mathcal{R}_{true}$ doesn't matter! What matters is important is how well different predictors $\hat{\tau}$ compare with one another. Instead, it proposes a performance estimator $\hat{\mathcal{R}}_{true}(\hat{\tau})$ that maintains the relative performance between the predictors $\hat{\tau}$. Given two predictors $\hat{\tau}$ and $\hat{\tau}'$, the following relation between the true performance metric $\mathcal{R}_{true}$ and its estimator $\hat{mathcal{R}_{true}$
+## Performance estimator $\hat{\mathcal{R}}$
 
+The same problem arises in the sense that $\tau$ is still not observable for $X$. The paper here introduces its main idea: the value of $\mathcal{R}_{true}(\hat{\tau})$ doesn't matter! What matters is important is how well different predictors $\hat{\tau}$ compare with one another. Instead, it proposes a performance estimator $\hat{\mathcal{R}}(\hat{\tau})$ that maintains the relative performance between the predictors $\hat{\tau}$. 
 
+More precisely, given two predictors $\hat{\tau}$ and $\hat{\tau}'$, their relative performance should be predicted the same way by both the true performance metric $\mathcal{R}_{true}$ and its estimator $\hat{\mathcal{R}}$. 
+
+$\mathcal{R}_{true}(\hat{\tau}) \leq \mathcal{R}_{true}(\hat{\tau}') \Rightarrow \hat{\mathcal{R}}(\hat{\tau}) \leq \hat{\mathcal{R}}(\hat{\tau}')$
+
+## Plug-in $\tilde{\tau}$
+
+The paper decides to define the performance estimator $\hat{\mathcal{R}}$ as the resemblance between the predictor $\hat{\tau}$ and a plug-in $\tilde{\tau}$. This is the same definition as the true performance metric $\mathcal{R}_{true}$ apart from the fact the ground-truth $\tau$ is replaced by a plug-in $\tilde{\tau}$. Since it is now possible to evaluate the performance estimator $\hat{\mathcal{R}}$ on real data, the expected value $\mathbb{E}$ can be replaced by the mean.
+
+$\hat{\mathcal{R}}(\hat{\tau}) = \mathbb{E}_X \Big[ (\tilde{\tau}(X) - \hat{\tau}(X))^2 \Big] = \frac{1}{n} \sum_{i=1}^n \big(\tilde{\tau}(X_i, T_i, Y_i) - \hat{\tau}(X_i) \big)^2$
 
 # Model
 ## Dataset
