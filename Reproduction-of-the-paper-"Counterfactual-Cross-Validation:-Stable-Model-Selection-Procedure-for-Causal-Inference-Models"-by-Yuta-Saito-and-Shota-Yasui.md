@@ -24,8 +24,6 @@ Many studies have tried to find predictors $\hat{\tau}$ that approach the ground
 
 $$\mathcal{R}_{true}(\hat{\tau}) = \mathbb{E}_X \Big[ (\tau(X) - \hat{\tau}(X))^2 \Big]$$
 
-In this paper, a set $\mathcal{M}$ of CATE predictors $\hat{\tau}$ is analysed in order to find the one that fits the data the best.
-
 ## Performance estimator $\hat{\mathcal{R}}$
 
 The same problem arises to evaluate $\mathcal{R}_{true}$ in the sense that $\tau$ is still not observable for $X$. The paper here introduces its main idea: the value of $\mathcal{R}_{true}(\hat{\tau})$ doesn't matter! What matters is important is how well different predictors $\hat{\tau}$ compare with one another. Instead, it proposes a performance estimator $\hat{\mathcal{R}}(\hat{\tau})$ that maintains the relative performance between the predictors $\hat{\tau}$. 
@@ -36,7 +34,7 @@ $$\mathcal{R}_{true}(\hat{\tau}) \leq \mathcal{R}_{true}(\hat{\tau}') \Rightarro
 
 ## Plug-in $\tilde{\tau}$
 
-The paper decides to define the performance estimator $\hat{\mathcal{R}}$ as the resemblance between the predictor $\hat{\tau}$ and a plug-in $\tilde{\tau}$. This is the same definition as the true performance metric $\mathcal{R}_{true}$ apart from the fact the ground-truth $\tau$ is replaced by a plug-in $\tilde{\tau}$. Since it is now possible to evaluate the performance estimator $\hat{\mathcal{R}}$ on real data, the expected value $\mathbb{E}$ can be replaced by the mean.
+The paper decides to define the performance estimator $\hat{\mathcal{R}}$ as the resemblance between the predictor $\hat{\tau}$ and a plug-in $\tilde{\tau}$. This is the same definition as the true performance metric $\mathcal{R}_{true}$ apart from the fact the ground-truth $\tau$ is replaced by a plug-in $\tilde{\tau}$.
 
 $$\hat{\mathcal{R}}(\hat{\tau}) = \mathbb{E}_X \Big[ (\tilde{\tau}(X) - \hat{\tau}(X))^2 \Big]$$
 
@@ -46,7 +44,7 @@ It is now possible to clearly state the aim of the paper:
 * The metric to be minimised is $R_{true}$ that describes the difference between $\hat{\tau}_{best}$ and $\tau$.
 * It is impossible to obtain $R_{true}$ since $\tau$ is not observable, so a new metric $\hat{\mathcal{R}}$ is defined in such a way that good predictors $\hat{\tau}$ should perform as well on $\hat{\mathcal{R}}$ as on $\mathcal{R}_{true}$. 
 * In $\hat{\mathcal{R}}$, the predictors $\hat{\tau}$ must be compared to a plug-in $\tilde{\tau}$. This $\tilde{\tau}$ must be found in a way that maintains the ranking of predictors $\hat{\tau}$.
-* Different methods are available to find a good $\tilde{\tau}$ (see below for IPW, $\tau$-risk, plug-in and this paper's CFCV). These different methods are compared with one another using 3 metrics (see below for Rank Correlation, Regret and NRMSE). These are calculated using a known ground-truth $\tau$ and $\mathcal{R}_{true}$ from a validation set. 
+* 
 
 ## Propensity score
 
@@ -62,7 +60,7 @@ Different plug-in $\tilde{\tau}$ are already available from previous research su
 
 The plug-in IPW $\hat{\tau}$ is defined as the outcome weighted by its probability of happening. 
 
-$$\tilde{\tau}_{IPW}(X_i, T_i, Y_i) = \frac{T_i}{e(X_i)} Y_i - \frac{1-T_i}{1 - e(X_i)} Y_i = \begin{cases} \frac{-Y_i}{\mathbb{P} (T = 0 | X = x)} & T_i = 0 \\
+$$\hat{\tau}_{IPW}(X_i, T_i, Y_i) = \frac{T_i}{e(X_i)} Y_i - \frac{1-T_i}{1 - e(X_i)} Y_i = \begin{cases} \frac{-Y_i}{\mathbb{P} (T = 0 | X = x)} & T_i = 0 \\
 \frac{Y_i}{\mathbb{P}(T = 1 | X = x)} & T_i = 1 \end{cases} $$
 
 This causes the performance estimator to be defined as: 
@@ -139,68 +137,5 @@ Meta-learners:
 * Doubly robust learner
 
 # Reproduced results
-
-{| class="wikitable" style="text-align:center;"
-|- style="vertical-align:middle;"
-! style="text-align:left;" | 
-! colspan="3" | Rank Correlation
-! colspan="3" | Regret
-! colspan="3" style="background-color:#F7F7F8; color:#374151;" | NRMSE
-|- style="font-weight:bold;"
-| style="vertical-align:middle; font-weight:normal; text-align:left;" | Methods
-| style="background-color:#F7F7F8; color:#374151;" | Mean
-| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | ±StdErr
-| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | Worst-case
-| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | Mean
-| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | ±StdErr
-| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | Worst-case
-| style="background-color:#F7F7F8; color:#374151;" | Mean
-| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | ±StdErr
-| style="vertical-align:bottom; background-color:#F7F7F8; color:#374151;" | Worst-case
-|- style="vertical-align:middle; background-color:#F7F7F8; color:#374151;"
-| style="text-align:left;" | IPW
-| 0.343
-| ±0.323
-| 0.962
-| 1.802
-| ±1.789
-| 8.667
-| 204.951
-| ±121.618
-| 761.733
-|- style="vertical-align:middle; background-color:#F7F7F8; color:#374151;"
-| style="text-align:left;" | Tau Risk
-| 0.320
-| ±0.295
-| 0.983
-| 2.779
-| ±2.735
-| 14.775
-| 281.990
-| ±135.955
-| 801.608
-|- style="vertical-align:middle; background-color:#F7F7F8; color:#374151;"
-| style="text-align:left;" | Plug-in
-| 0.366
-| ±0.332
-| 0.000
-| 3.057
-| ±2.403
-| 0.709
-| 288.512
-| ±105.983
-| 158.554
-|- style="vertical-align:middle; background-color:#F7F7F8; color:#374151;"
-| style="text-align:left;" | CFCV
-| 0.279
-| ±0.296
-| 0.994
-| 3.060
-| ±2.409
-| 12.571
-| 288.544
-| ±105.933
-| 585.986
-|}
 
 # Conclusion
