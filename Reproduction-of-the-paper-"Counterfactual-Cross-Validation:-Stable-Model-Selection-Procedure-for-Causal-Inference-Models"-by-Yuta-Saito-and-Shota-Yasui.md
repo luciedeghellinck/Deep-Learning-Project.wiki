@@ -16,7 +16,7 @@ Since the CATE represents the extent to which a treatment affects the outcome, i
 
 $$\tau(x) = \mathbb{E}\big[ Y(1) - Y(0) | X=x \big]$$
 
-As explained before, this ground-truth CATE $\tau$ is never directly visible since there will never be two persons with the same charactersitics. This means the outcomes with and without treatment $Y(1)$ and $Y(0)$ can never be observed for the same feature vector $X$.
+As explained before, this ground-truth CATE $\tau$ is never directly visible since there will never be two persons wcharacteristicsaractersitics. This means the outcomes with and without treatment $Y(1)$ and $Y(0)$ can never be observed for the same feature vector $X$.
 
 ## CATE Predictors $\hat{\tau}$ and the true performance metric $\mathcal{R}_{true}$
 
@@ -112,6 +112,28 @@ NRMSE is used as a measure that facilitates the comparison between methods. The 
 
 $$NRMSE = \sqrt{\frac{\frac{1}{n} \sum_{i=1}^n \big(\tau(X_i) - \hat{\tau}(X_i) \big)^2}{\mathbb{V}(\tau(X))}}$$
 
+# Reproduction
+
+## Why Reproduction
+e value of a reproduction is often strongly understated, as reproducing a paper does not necessarily provide new knowledge to the community. However, reproductions are vital in a quickly expanding field in order to create a durable ecosystem. Having a successful reproduction of a paper verifies not only the method that is used to gain a result but also verifies that the way it is communicated in a paper is good enough to be used in the long term. In case of an unsuccessful reproduction new questions arise for the scientific community to answer, either about the quality of the paper or the method described, depending on the cause of the unsuccessful reproduction. Verification of these methods is vital for creating a good ecosystem for proper research where researchers are held accountable for poorly written papers or cherry-picked results. Reproduction in that sense legitimizes the (research done in) the field.
+ 
+## Approach
+Reproducing this paper required a structured and organized approach to ensure that the results were reliable, especially because the paper itself took quite some time to fully grasp. We began by creating a sprint plan for several weeks, which was evaluated and discussed every week to ensure that the work was progressing as intended, and amended when necessary.
+
+Once the sprint plan was in place, we developed a clear architecture design to group important parts of the code. This helped to ensure that we could find and solve bugs encountered.
+
+When it came to selecting frameworks, we chose the right tools for the job. We used frameworks such as torch, econML, and ScikitLearn. Torch was particularly useful for building and training the counterfactual cross-validation network, while econML and ScikitLearn provided a range of regression models that were used to validate the results of the paper.
+
+## Issues
+Reproducing the research paper required careful attention and creative problem-solving to ensure the quality of the results. One issue we encountered was the inadequate amount of data to properly train the counterfactual cross-validation Network. The paper used 100 iterations from the Infant Health Development Program (IHDP) (Hill, 2011) as data, which was found to be insufficient in testing. To overcome this, we merged 1000 iterations and preprocessed them to create a dataset that was sufficient for training the Neural Network.
+
+Another issue we encountered was that EconML did not converge when doing propensity regression in its models, leading to high values of NRMSE in the results. Deciding between various flawed models still verifies the selection method, but it might explain why the observed NRMSE is so much higher in the reproduction than in the original paper.
+
+In the paper, the Mahalanobis distance was used to compute the distance between the distribution of people that were treated and untreated (Mahalanobis, 1936). However, we could not compute this distance directly and instead estimated it using the Sinkhorn Distance (Cuturi, 2013). By doing so, we ensured that the distance computation was accurate enough to produce reliable results.
+
+Lastly, we modified the learning rate used for training the Neural Network used in Counterfactual Cross-Validation as it did not converge with the learning rate given in the paper. By lowering the learning rate by a factor of 10, we were able to optimize the learning process and ensure that the Neural Network was working effectively.
+
+In summary, the reproduction of the research paper required us to address several issues related to data, model convergence, distance computation, and learning rate optimization. We were able to reproduce the results by coming up with solutions to these issues.
 # Model
 
 ## Dataset
@@ -143,3 +165,9 @@ In order to ensure adequate training, a larger IHDP dataset with 1000 realizatio
 However, different from the original paper, the plug-in validation method and CF-CV produced very similar regret and NRMSE result. This discrepancy may be attributed to differences in the counterfactual regression model used in the plug-in validation method, or potentially due to the relatively small size of the dataset used for training the CF-CV model. Further investigation is desired to determine the exact reason for this discrepancy.
 # Conclusion
 In conclusion, we were able to reproduce the CF-CV method and obtain similar results to those reported in the original paper. However, given the potential impact of dataset size on the model's performance, future research may benefit from re-implementing the CF-CV method using a larger dataset.
+
+# References
+    Saito, Y., & Yasui, S. (2020). Counterfactual Cross-Validation: Stable Model Selection Procedure for Causal Inference Models. ArXiv [Stat.ML]. Retrieved from http://arxiv.org/abs/1909.05299
+    Mahalanobis, P. C. (1936). On the generalized distance in statistics. Proceedings of the National Institute of Sciences of India, 2(1), 49-55.
+    Cuturi, M. (2013). Sinkhorn distances: Lightspeed computation of optimal transportation distances. Advances in Neural Information Processing Systems, 26, 2292-2300.
+    Hill, J. L. (2011). Bayesian nonparametric modeling for causal inference. Journal of Computational and Graphical Statistics, 20(1), 217-240.
