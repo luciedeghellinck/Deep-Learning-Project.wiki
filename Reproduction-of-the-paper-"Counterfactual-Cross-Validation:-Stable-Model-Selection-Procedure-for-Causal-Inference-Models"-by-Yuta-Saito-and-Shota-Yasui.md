@@ -108,7 +108,7 @@ $$Regret = \frac{\mathcal{R}_{true}(\hat{\tau}_{selected}) - \mathcal{R}_{true}(
 
 ### Normalised root mean square (NRMSE)
 
-NRMSE is used as a measure that facilitates the comparison between methods. The lower 
+NRMSE is used as a measure that facilitates the comparison between methods.
 
 $$NRMSE = \sqrt{\frac{\frac{1}{n} \sum_{i=1}^n \big(\tau(X_i) - \hat{\tau}(X_i) \big)^2}{\mathbb{V}(\tau(X))}}$$
 
