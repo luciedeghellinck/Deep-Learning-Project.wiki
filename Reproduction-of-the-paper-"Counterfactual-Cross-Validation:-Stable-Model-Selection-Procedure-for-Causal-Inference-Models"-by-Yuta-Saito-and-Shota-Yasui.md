@@ -167,6 +167,8 @@ Because this project became relatively complex quite quickly we also implemented
 
 # Reproduced results
 In order to ensure adequate training, a larger IHDP dataset with 1000 realizations was utilized in the present study. The mean, standard deviation, and worst-case performance metrics of the three models were then evaluated, and the results are presented below. Consistent with the findings reported in the original paper, the CF-CV method demonstrated superior performance among the four methods evaluated. Specifically, CF-CV outperformed the other three methods in terms of rank correlation. Although CF-CV produced similar results to the plug-in validation method, it still outperformed the other two methods. Furthermore, CF-CV exhibited the best worst-case performance and the lowest standard deviation, indicating its ability to select a well-performed CATE model stably.
+
+The results as produced by our reproduction:
 <img width="689" alt="Table1" src="https://user-images.githubusercontent.com/117487361/232235293-27d67968-4f9c-4722-a9a2-65aade1b8565.png">
 
 
