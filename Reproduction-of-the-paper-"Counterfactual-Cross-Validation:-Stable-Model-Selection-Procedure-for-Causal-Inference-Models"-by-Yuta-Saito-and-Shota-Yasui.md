@@ -139,17 +139,15 @@ Meta-learners:
 # Reproduction
 
 ## Why Reproduction
-e value of a reproduction is often strongly understated, as reproducing a paper does not necessarily provide new knowledge to the community. However, reproductions are vital in a quickly expanding field in order to create a durable ecosystem. Having a successful reproduction of a paper verifies not only the method that is used to gain a result but also verifies that the way it is communicated in a paper is good enough to be used in the long term. In case of an unsuccessful reproduction new questions arise for the scientific community to answer, either about the quality of the paper or the method described, depending on the cause of the unsuccessful reproduction. Verification of these methods is vital for creating a good ecosystem for proper research where researchers are held accountable for poorly written papers or cherry-picked results. Reproduction in that sense legitimizes the (research done in) the field.
+The value of a reproduction is often strongly understated, as reproducing a paper does not necessarily provide new knowledge to the community. However, reproductions are vital in a quickly expanding field in order to create a durable ecosystem. Having a successful reproduction of a paper verifies not only the method that is used to gain a result but also verifies that the way it is communicated in a paper is good enough to be used in the long term. In case of an unsuccessful reproduction new questions arise for the scientific community to answer, either about the quality of the paper or the method described, depending on the cause of the unsuccessful reproduction. Verification of these methods is also important for creating a good ecosystem for proper research where researchers are held accountable for poorly written papers or cherry-picked results. Reproduction in that sense legitimizes the (research done in) the field.
  
 ## Approach
-Reproducing this paper required a structured and organized approach to ensure that the results were reliable, especially because the paper itself took quite some time to fully grasp. We began by creating a sprint plan for several weeks, which was evaluated and discussed every week to ensure that the work was progressing as intended, and amended when necessary.
+Reproducing this paper required a structured and organized approach, especially because the paper itself took quite some time to fully grasp. We began by creating a sprint plan for several weeks, which was evaluated and discussed every week to ensure that the work was progressing as intended, and amended when necessary. Once the sprint plan was in place, we developed a clear architecture design to group important parts of the code. This helped to ensure that we could find and solve bugs encountered.
 
-Once the sprint plan was in place, we developed a clear architecture design to group important parts of the code. This helped to ensure that we could find and solve bugs encountered.
-
-When it came to selecting frameworks, we chose the right tools for the job. We used frameworks such as torch, econML, and ScikitLearn. Torch was particularly useful for building and training the counterfactual cross-validation network, while econML and ScikitLearn provided a range of regression models that were used to validate the results of the paper.
+When it came to selecting frameworks, we used frameworks such as torch, econML, and ScikitLearn. Torch was particularly useful for building and training the counterfactual cross-validation network, while econML and ScikitLearn provided a range of regression models that were used to validate the results of the paper.
 
 ## Issues
-Reproducing the research paper required careful attention and creative problem-solving to ensure the quality of the results. One issue we encountered was the inadequate amount of data to properly train the counterfactual cross-validation Network. The paper used 100 iterations from the Infant Health Development Program (IHDP) (Hill, 2011) as data, which was found to be insufficient in testing. To overcome this, we merged 1000 iterations and preprocessed them to create a dataset that was sufficient for training the Neural Network.
+Reproducing the research paper we encountered a few issues that impacted our results. One issue we encountered was the inadequate amount of data to properly train the counterfactual cross-validation Network. The paper used 100 iterations from the Infant Health Development Program (IHDP) (Hill, 2011) as data, which was found to be insufficient in testing. To overcome this, we merged 1000 iterations and preprocessed them to create a dataset that was sufficient for training the Neural Network.
 
 Another issue we encountered was that EconML did not converge when doing propensity regression in its models, leading to high values of NRMSE in the results. Deciding between various flawed models still verifies the selection method, but it might explain why the observed NRMSE is so much higher in the reproduction than in the original paper.
 
@@ -157,7 +155,15 @@ In the paper, the Mahalanobis distance was used to compute the distance between 
 
 Lastly, we modified the learning rate used for training the Neural Network used in Counterfactual Cross-Validation as it did not converge with the learning rate given in the paper. By lowering the learning rate by a factor of 10, we were able to optimize the learning process and ensure that the Neural Network was working effectively.
 
-In summary, the reproduction of the research paper required us to address several issues related to data, model convergence, distance computation, and learning rate optimization. We were able to reproduce the results by coming up with solutions to these issues.
+Code:
+We implemented the Counter Factual Cross-Validation and other model selection methods using a 3. step approach
+- 1. Train the CFCV Network and 25 candidate models
+- 2. Select the best model using our selection methods: CFCV, IPW, Tau-Risk and Plug-in.
+- 3. Generate performance metrics for each of the selected methods: Rank-correlation, Regret and NRMSE.
+
+Since generating the 25 candidate models and training the CFCV network was non-trivial, we implemented the generation of these models in factory classes. The selection methods were given an appropriate interface to rank the list of candidate models and select the best model. Since some of the metrics also do model selection (For regret the best model for a dataset needs to be determined), the measurement interface also implements the model selection interface.
+
+Because this project became relatively complex quite quickly we also implemented unit tests present in the tests folder on the repository, they verify basic expected behaviours of sub-functions of our system.
 
 # Reproduced results
 In order to ensure adequate training, a larger IHDP dataset with 1000 realizations was utilized in the present study. The mean, standard deviation, and worst-case performance metrics of the three models were then evaluated, and the results are presented below. Consistent with the findings reported in the original paper, the CF-CV method demonstrated superior performance among the four methods evaluated. Specifically, CF-CV outperformed the other three methods in terms of rank correlation. Although CF-CV produced similar results to the plug-in validation method, it still outperformed the other two methods. Furthermore, CF-CV exhibited the best worst-case performance and the lowest standard deviation, indicating its ability to select a well-performed CATE model stably.
